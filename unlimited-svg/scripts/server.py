@@ -93,11 +93,13 @@ class VLLMServer:
     """Start `vllm serve` in the background with upstream's flags, reuse it, and stop it."""
 
     def __init__(self, model_id: str, revision: str, served_name: str, host: str, port: int,
-                 gpu_memory_utilization: float, max_model_len: int, log_path: Path, pid_path: Path):
+                 gpu_memory_utilization: float, max_model_len: int, log_path: Path, pid_path: Path,
+                 max_num_seqs: int = 16):
         self.model_id, self.revision, self.served_name = model_id, revision, served_name
         self.host, self.port = host, port
         self.gpu_memory_utilization, self.max_model_len = gpu_memory_utilization, max_model_len
         self.log_path, self.pid_path = Path(log_path), Path(pid_path)
+        self.max_num_seqs = max_num_seqs        # candidates decoded together in one batch
         self.base_url = f"http://{host}:{port}"
 
     def ready(self) -> bool:
@@ -120,15 +122,24 @@ class VLLMServer:
             "--served-model-name", self.served_name, "--trust-remote-code",
             "--no-enable-prefix-caching", "--mm-processor-cache-gb", "0",
             "--limit-mm-per-prompt", json.dumps({"image": 1}),
-            "--max-model-len", str(self.max_model_len), "--max-num-seqs", "1",
+            "--max-model-len", str(self.max_model_len), "--max-num-seqs", str(self.max_num_seqs),
             "--gpu-memory-utilization", str(self.gpu_memory_utilization),
             "--compilation-config", json.dumps({"cudagraph_mode": "FULL_DECODE_ONLY",
-                                                "cudagraph_capture_sizes": [1, 2, 4, 8]}),
+                                                "cudagraph_capture_sizes": self._capture_sizes()}),
             "--host", self.host, "--port", str(self.port),
         ]
 
-    def start(self, timeout: float = 1800) -> None:
-        """Start the server (or reuse one already answering) and wait until it is ready."""
+    def _capture_sizes(self) -> list[int]:
+        """CUDA-graph batch sizes: powers of two up to max_num_seqs, plus max_num_seqs itself."""
+        sizes = [1 << i for i in range(self.max_num_seqs.bit_length()) if 1 << i <= self.max_num_seqs]
+        return sorted(set(sizes + [self.max_num_seqs]))
+
+    def start(self, timeout: float = 1800, stop_at_exit: bool = True, text_progress: bool = False) -> None:
+        """Start the server (or reuse one already answering) and wait until it is ready.
+
+        stop_at_exit=False leaves it running after this Python process ends (the CLI uses this).
+        text_progress=True prints progress to the terminal instead of a notebook widget.
+        """
         if self.ready():
             print(f"Reusing the vLLM server already running at {self.base_url}.")
             return
@@ -144,10 +155,12 @@ class VLLMServer:
         proc = subprocess.Popen(self._command(snapshot), stdout=log, stderr=subprocess.STDOUT,
                                 env=env, start_new_session=True)   # own process group: survives interrupts
         self.pid_path.write_text(str(proc.pid))
-        atexit.register(self.stop)
+        if stop_at_exit:
+            atexit.register(self.stop)
 
         status = widgets.HTML()
-        display(status)
+        if not text_progress:
+            display(status)
         started = time.perf_counter()
         while not self.ready():
             if proc.poll() is not None:
@@ -157,12 +170,18 @@ class VLLMServer:
             if elapsed > timeout:
                 self.stop()
                 raise TimeoutError(f"vLLM did not become ready in {timeout:.0f}s. Last log lines:\n{self.log_tail()}")
-            last = html.escape((self.log_tail(1) or "starting…")[-140:])
+            last = (self.log_tail(1) or "starting…")[-110:]
+            if text_progress:
+                print(f"\r  starting vLLM · {elapsed:4.0f}s · {last:<110}", end="", flush=True)
+            last = html.escape(last)
             status.value = (f'<span style="font-family:monospace">starting vLLM · {elapsed:.0f}s<br>'
                             f'<span style="color:#94a3b8">{last}</span></span>')
             time.sleep(1)
+        ready_in = time.perf_counter() - started
         status.value = (f'<span style="font-family:monospace">✓ vLLM ready in '
-                        f'{time.perf_counter() - started:.0f}s at {self.base_url}</span>')
+                        f'{ready_in:.0f}s at {self.base_url}</span>')
+        if text_progress:
+            print(f"\r  ✓ vLLM ready in {ready_in:.0f}s at {self.base_url}" + " " * 100)
 
     def stop(self) -> None:
         """Stop the server this notebook started, including one left over from an earlier kernel."""

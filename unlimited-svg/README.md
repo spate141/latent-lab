@@ -54,9 +54,10 @@ The result is a **redrawing, not a trace**. It is close to the source but not id
 3. A DeepSeek-OCR-style vision encoder compresses the canvas into 1024 vision tokens.
 4. A mixture-of-experts decoder writes SVG code token by token. It has 3B parameters in total,
    about 0.5B of them active per token.
-5. The notebook extracts the `<svg>…</svg>` block, checks that it is valid XML, and crops the
-   `viewBox` back to the original aspect ratio.
-6. The editors parse that XML and rewrite it. They never run the model.
+5. It does that 17 times at once (best-of-N, below). Each candidate's `<svg>…</svg>` block is
+   checked as XML and its `viewBox` is cropped back to the original aspect ratio.
+6. Every candidate is rendered and compared with the input image, and the closest one is kept.
+7. The editors parse that XML and rewrite it. They never run the model.
 
 ### Why vLLM
 
@@ -64,6 +65,21 @@ In the model's own Transformers code, each generated token takes about 940 separ
 launches and 11 GPU-to-CPU synchronizations. The GPU spends most of its time waiting, at about 37%
 utilization and 45–50 tokens per second. vLLM records the decode step once as a CUDA graph and
 replays it, so the same SVGs come out 6–8× faster.
+
+### Why best-of-N
+
+Upstream decodes greedily, which gives one deterministic guess. When that guess gets a region
+wrong, nothing corrects it: in testing, greedy drew the wolf's eye markings as one big white
+wedge and dropped several maze walls. The notebook instead samples 17 candidates (the greedy
+one, 8 at temperature 0.3 and 8 at 0.6). vLLM decodes them in one batch, so this costs about
+3× the time of a single greedy run, not 17×. Each candidate is rasterized and scored against
+the input with the mean color difference plus the mean edge-map difference. The edge term makes a
+missing thin line count. The lowest score wins. The greedy candidate is always in the pool, so
+the result is never worse than upstream's by that score.
+
+A candidate that gets stuck repeating itself would otherwise run to the 30,000-token cap and hold
+up the whole batch. A loop guard stops any candidate that runs past 4× the median length of the
+candidates that already finished (and past 4,000 tokens).
 
 ## Tested target
 
@@ -77,16 +93,16 @@ replays it, so the same SVGs come out 6–8× faster.
 | vLLM / PyTorch | 0.33.0 / 2.14.0 (CUDA 13.0 wheels), pinned by upstream |
 | Free disk space | About 7 GB for the weights and about 10 GB for the virtual environment |
 
-Measured on the reference GPU with greedy decoding:
+Measured on the reference GPU. Match error is the best-of-N score (lower is closer to the input):
 
-| Step | Output | Time |
-|---|---|---|
-| Server start (weights already cached) | Weights loaded, torch.compile, CUDA graphs captured | ~2.5 min |
-| `logo.png` (wolf) | 1,016 tokens, 9 shapes | 2.5 s |
-| `diagram.png` | 1,539 tokens, 28 shapes and 11 text runs | 3.9 s |
-| `icon.jpg` (maze) | 1,043 tokens, 22 shapes | 4.4 s |
+| Step | Greedy (1 candidate) | Best of 17 | Match error, greedy → best |
+|---|---|---|---|
+| Server start (weights already cached) | ~2.5 min (`MAX_NUM_SEQS` 1) | ~3.5 min (`MAX_NUM_SEQS` 17, more CUDA graphs to capture) | |
+| `logo.png` (wolf) | 2.5 s | 8.1 s | 10.02 → 5.91 |
+| `icon.jpg` (maze) | 4.4 s | 10.2 s | 12.37 → 9.73 |
+| `diagram.png` | 3.9 s | 14.5 s | 5.52 → 5.26 |
 
-For comparison, the Transformers path took 28.8 s for the same diagram.
+For comparison, the Transformers path took 28.8 s for one greedy run of the same diagram.
 
 ## 1. Clone latent-lab
 
@@ -181,7 +197,8 @@ Two cells act outside the notebook itself:
    upstream's README asks for. The change affects only this environment. It is safe to run more
    than once, and it reports whether anything changed.
 2. **Start the vLLM server.** This cell runs `vllm serve` in the background on
-   `127.0.0.1:10000`, using upstream's flags, and writes the server's output to
+   `127.0.0.1:10000`, using upstream's flags (except `--max-num-seqs`, raised from 1 to
+   `MAX_NUM_SEQS` so the candidates decode in one batch), and writes the server's output to
    `outputs/vector_forge/vllm_server.log`. If a server is already answering on that port, the
    cell reuses it. Stop the server with the **Stop the server** cell at the end of the notebook.
    It also stops when the kernel shuts down.
@@ -217,8 +234,9 @@ Then run the **Vectorize** cell and the cells below it again. PNG, JPEG and WebP
 
 | Setting | Where | Effect |
 |---|---|---|
-| `TEMPERATURE` | configuration cell | `0.0` is greedy decoding (the default). Use 0–0.3 for logos, diagrams and charts, and 0.5–0.8 for photos to avoid repetitive loops |
-| `SEED` | configuration cell | Makes sampling reproducible when `TEMPERATURE > 0` |
+| `SAMPLING` | configuration cell | Temperature → number of candidates. Default `{0.0: 1, 0.3: 8, 0.6: 8}`. `{0.0: 1}` is upstream's single greedy run (fastest). For photos, add `0.8: 8` |
+| `SEED` | configuration cell | Base seed for the sampled candidates, for reproducible runs |
+| `MAX_NUM_SEQS` | configuration cell | How many candidates the server decodes at once; set to the total in `SAMPLING`. Takes effect the next time the server starts |
 | `MAX_NEW_TOKENS` | configuration cell | The output cap, 30,000 by default, matching upstream |
 | `GPU_MEMORY_UTILIZATION` | configuration cell | Fraction of VRAM vLLM reserves. Takes effect the next time the server starts |
 | `VLLM_PORT` | configuration cell | Server port, 10000 by default |
@@ -242,12 +260,31 @@ The interactive controls:
 
 None of these controls runs the model again.
 
+## From the terminal: `vectorize.sh`
+
+To get SVG files without opening the notebook, run the script from this folder:
+
+```bash
+./vectorize.sh
+```
+
+It patches vLLM, starts the server and loads the model first (about 3–4 minutes), then asks for
+image paths one at a time. For each image it asks whether you also want the draw-on animation,
+then writes `<name>.svg` (and `<name>_animated.svg`) next to the image, using the notebook's
+default best-of-17 settings. It asks before overwriting an existing SVG, accepts pasted Windows
+paths under WSL, and stops the server when you quit (an empty path, `q` or Ctrl+C). A server that
+was already running before the script started is left running. Results share the notebook's
+cache, so an image you already vectorized comes back instantly.
+
+The script wraps `python -m scripts.cli` (`start`, `vectorize <image> [--animated] [--force]`,
+`stop`), which you can also call directly.
+
 ## Folders
 
 | Folder | Contents | In git? |
 |---|---|---|
 | `examples/` | The three bundled input images, each next to the SVG and animated SVG the model made from it | yes |
-| `scripts/` | The notebook's code: `server.py` (vLLM patch, start and stop), `vectorize.py` (image preparation and the cached client), `svg_tools.py` (SVG editing, palette, animation, `Forge`), `panels.py` (the interactive panels and figures) and `display.py` (HTML helpers) | yes |
+| `scripts/` | The notebook's code: `server.py` (vLLM patch, start and stop), `vectorize.py` (image preparation and the cached client), `svg_tools.py` (SVG editing, palette, animation, `Forge`), `panels.py` (the interactive panels and figures), `display.py` (HTML helpers) and `cli.py` (the terminal commands behind `vectorize.sh`) | yes |
 | `outputs/` | Everything your runs produce: cache, uploads, exports and the server log | no |
 
 To regenerate the SVGs in `examples/`, set `REBUILD_EXAMPLES = True` in the optional batch cell.
@@ -257,9 +294,9 @@ To regenerate the SVGs in `examples/`, set `REBUILD_EXAMPLES = True` in the opti
 ```text
 outputs/vector_forge/
 ├── cache/
-│   ├── <image>_<fingerprint>.svg    # cropped, validated SVG
-│   ├── <image>_<fingerprint>.txt    # raw model output
-│   └── <image>_<fingerprint>.json   # tokens, seconds, settings
+│   ├── <image>_<fingerprint>.svg               # the winning candidate, cropped and validated
+│   ├── <image>_<fingerprint>_candidates.json   # every candidate: SVG, score, temperature, tokens
+│   └── <image>_<fingerprint>.json              # tokens, seconds, scores, settings
 ├── uploads/
 ├── vllm_server.log
 ├── <image>_forge.svg                # edited vector
@@ -279,8 +316,8 @@ Vector Forge works best with:
 - Flat illustrations and UI screenshots
 - Images with a clear subject, sharp edges and limited gradients
 
-Photos also work, but they come out as stylized illustrations. Set `TEMPERATURE` to about 0.6
-for them.
+Photos also work, but they come out as stylized illustrations. Add a higher temperature such
+as `0.8: 8` to `SAMPLING` for them.
 
 ## Interpretation and limitations
 
@@ -317,11 +354,11 @@ when the server exits. Common causes:
 The installed vLLM version is not the one upstream patched. Reinstall `vllm==0.33.0` as described
 in step 4.
 
-### `RuntimeError: The SVG hit MAX_NEW_TOKENS` or `no complete <svg> block`
+### `RuntimeError: None of the 17 candidates is a complete SVG`
 
-The output reached the token cap or started repeating itself. Look at the raw output in
-`outputs/vector_forge/cache/<image>_<fingerprint>.txt`. For photos and busy scenes, set
-`TEMPERATURE = 0.6` and run the Vectorize cell again.
+Every candidate reached the token cap, got stopped by the loop guard, or produced malformed XML.
+The candidate strip shows the reason for each. For photos and busy scenes, add `0.8: 8` to
+`SAMPLING` and run the Vectorize cell again.
 
 ### `OSError: no library called "cairo" was found`
 

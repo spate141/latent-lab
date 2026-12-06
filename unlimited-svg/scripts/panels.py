@@ -109,9 +109,11 @@ def show_result(result: dict, forge: Forge) -> None:
     source_png_kb = len(png_data_uri(result["source"])) * 3 / 4 / 1024
     display(stats_card({
         "time": "cached" if meta["cached"] else f"{meta['seconds']:.1f} s",
+        "candidates": f"{meta['valid']}/{meta['candidates']} valid",
+        "match error": f"{meta['score']:.2f}" + (f" (greedy {meta['greedy_score']:.2f})"
+                                                 if meta.get("greedy_score") is not None else ""),
         "tokens": f"{meta['tokens']:,}",
         "speed": f"{meta['tokens'] / meta['seconds']:.0f} tok/s",
-        "backend": meta.get("backend", "vllm"),
         "shapes": forge.n_elements,
         "named layers": len(forge.layers),
         "colors": len(forge.counts),
@@ -119,7 +121,7 @@ def show_result(result: dict, forge: Forge) -> None:
         "svg size": f"{len(result['svg']) / 1024:.1f} KB",
         "png size": f"{source_png_kb:.0f} KB",
         "input": f"{meta['width']}×{meta['height']}",
-        "temperature": meta["temperature"],
+        "best temperature": meta["temperature"],
     }))
     preview = result["source"].copy()
     preview.thumbnail((760, 760))                                   # keeps the saved notebook small
@@ -128,6 +130,26 @@ def show_result(result: dict, forge: Forge) -> None:
         + panel("Unlimited-SVG output", img_tag(svg_data_uri(result["svg"]), 380))
     ))
     print("Layers the model named:", ", ".join(forge.layers))
+    show_candidates(result["candidates"])
+
+
+def show_candidates(candidates: list[dict], thumb: int = 132) -> None:
+    """Every candidate, best first, with its match error (lower is closer to the source)."""
+    cells = []
+    for rank, c in enumerate(candidates):
+        if c["svg"] is None:
+            body = (f'<div style="width:{thumb}px;height:{thumb * 2 // 3}px;display:flex;align-items:center;'
+                    f'justify-content:center;color:#94a3b8;font-size:11px">{c.get("error", "invalid")}</div>')
+            label = f't={c["temperature"]} · invalid'
+        else:
+            body = img_tag(svg_data_uri(c["svg"]), thumb)
+            label = f'{"★ " if rank == 0 else ""}{c["score"]:.2f} · t={c["temperature"]}'
+        border = "#22c55e" if rank == 0 else "#334155"
+        cells.append(f'<div style="border:2px solid {border};border-radius:8px;padding:4px;text-align:center">'
+                     f'{body}<div style="font:11px monospace;color:#64748b;margin-top:3px">{label}</div></div>')
+    display(HTML('<div style="font-weight:600;margin:10px 0 6px">All candidates, best first '
+                 '(match error: lower is closer to the input)</div>'
+                 f'<div style="display:flex;flex-wrap:wrap;gap:8px">{"".join(cells)}</div>'))
 
 
 def show_code(svg: str, n: int = 28) -> None:
@@ -355,11 +377,13 @@ def show_exporter(result: dict, forge: Forge, animator: Animator, output_dir: Pa
 
 
 # ── Batch ──────────────────────────────────────────────────────────────────
-def rebuild_examples(vectorize, examples_dir: Path) -> None:
+def rebuild_examples(vectorize, examples_dir: Path, sampling: dict | None = None) -> None:
     """Vectorize every image in examples/ and write <stem>.svg and <stem>_animated.svg next to it."""
     for sample in list_images(examples_dir):
-        res = vectorize(sample)
+        res = vectorize(sample, sampling=sampling)
         (examples_dir / f"{sample.stem}.svg").write_text(res["svg"])
         (examples_dir / f"{sample.stem}_animated.svg").write_text(add_draw_on(res["svg"]))
-        print(f"{sample.name:12s} {res['meta']['tokens']:>6,} tokens  {res['meta']['seconds']:>6.1f}s"
-              f"  {'(cache)' if res['meta']['cached'] else ''}")
+        m = res["meta"]
+        print(f"{sample.name:12s} error {m['score']:5.2f} (greedy {m['greedy_score'] or float('nan'):5.2f})"
+              f"  {m['valid']}/{m['candidates']} valid  {m['tokens']:>6,} tokens  {m['seconds']:>6.1f}s"
+              f"  {'(cache)' if m['cached'] else ''}")

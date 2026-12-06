@@ -44,7 +44,7 @@ def extract_svg(raw: str) -> str:
     if not match:
         raise RuntimeError(
             "The model output contains no complete <svg> block. It may have hit the token "
-            "limit or looped. For photos, raise TEMPERATURE to 0.5–0.8 and run again."
+            "limit or looped. For photos, add higher temperatures (0.6–0.8) to SAMPLING."
         )
     svg = match.group(0)
     ET.fromstring(svg)  # raises ParseError on malformed XML
@@ -221,6 +221,27 @@ def zoom_svg(svg: str, zoom: float, cx: float, cy: float, out_w: int) -> tuple[s
 def rasterize(svg: str, width: int, background: str | None = None) -> Image.Image:
     png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=width, background_color=background)
     return Image.open(io.BytesIO(png)).convert("RGBA")
+
+
+def match_score(svg: str, source: Image.Image, width: int = 512) -> float:
+    """How far an SVG is from its source image; lower is better, 0 is identical.
+
+    Both images are compared at `width` pixels on white. The score adds the mean color
+    difference to the mean difference of their edge maps, so a missing thin line (a maze wall,
+    an eye marking) costs as much as a wrong fill color, even though it covers few pixels.
+    """
+    height = max(1, round(width * source.height / source.width))
+    flat = source.convert("RGBA")
+    flat = Image.alpha_composite(Image.new("RGBA", flat.size, "white"), flat).convert("RGB")
+    a = np.asarray(flat.resize((width, height), Image.Resampling.LANCZOS), np.float32)
+    b = np.asarray(rasterize(svg, width, "white").convert("RGB")
+                   .resize((width, height), Image.Resampling.LANCZOS), np.float32)
+
+    def edges(img):
+        gray = img.mean(axis=2)
+        return np.abs(np.diff(gray, axis=0))[:, :-1] + np.abs(np.diff(gray, axis=1))[:-1, :]
+
+    return float(np.abs(a - b).mean() + np.abs(edges(a) - edges(b)).mean())
 
 
 # ── Text ───────────────────────────────────────────────────────────────────
