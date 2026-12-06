@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="683" viewBox="0 170.667 1024 682.667">
+  <defs>
+    <radialGradient id="paper" cx="48%" cy="45%" r="72%">
+      <stop offset="0" stop-color="#f7efdc" />
+      <stop offset="1" stop-color="#f3ead5" />
+    </radialGradient>
+  </defs>
+  <g id="background">
+    <path fill="#b9b8d2" d="M0 171H1024V853H0Z" />
+  </g>
+  <g id="outer-disc">
+    <path fill="url(#paper)" d="M519 291C630 291 723 385 723 512 723 625 631 715 519 715 404 715 297 625 297 512 297 390 400 291 519 291Z" />
+    <path fill="none" stroke="#252522" stroke-linecap="round" stroke-linejoin="round" d="M519 291C630 291 723 385 723 512 723 625 631 715 519 715" stroke-width="5" />
+  </g>
+  <g id="outer-segmented-ring" fill="none" stroke="#252522" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path d="M485 714C384 700 297 612 297 512 297 390 400 291 519 291 630 291 723 385 723 512 723 620 630 710 519 715" />
+    <path d="M531 358 535 326C480 319 421 340 380 380 345 415 328 457 329 498 328 592 395 670 487 683L485 714" />
+    <path d="M329 498 365 499" />
+    <path d="M393 639 413 614C380 583 361 540 365 499L367 487" />
+    <path d="M567 332C650 355 693 430 691 512 691 530 688 548 683 564" />
+    <path d="M645 386 620 407C592 375 556 358 519 358 497 358 477 363 459 372L470 404C425 422 396 468 400 520L434 518" />
+    <path d="M501 396C555 390 608 422 621 484L590 490" />
+    <path d="M639 435C650 456 656 483 656 512 656 536 650 559 639 579L667 596C640 644 585 680 521 684L519 653" />
+    <path d="M521 653 451 633" />
+    <path d="M492 617C454 610 422 586 410 553" />
+    <path d="M441 634C465 648 491 653 519 653 559 653 595 635 619 606" />
+    <path d="M656 524 624 521C617 575 579 614 523 618L520 586" />
+  </g>
+  <g id="central-disc">
+    <path fill="url(#paper)" stroke="#252522" stroke-linejoin="round" d="M591 510C591 553 556 586 513 586 470 586 434 553 434 510 434 467 470 431 513 431 556 431 591 467 591 510Z" stroke-width="5" />
+  </g>
+  <g id="cheese-wedge" stroke="#252522" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+    <path fill="url(#paper)" d="M466 516 519 460C535 468 548 483 552 497L552 540 468 549Z" />
+    <path fill="none" d="M466 516 552 497" />
+    <path fill="#f7efdc" d="M519 460C535 468 548 483 552 497L552 540 468 549 466 516Z" />
+    <path fill="none" d="M519 484C519 488 517 491 514 491 511 491 509 489 509 486 509 483 511 481 514 481 517 481 519 482 519 484Z" />
+    <path fill="none" d="M496 529C496 532 493 535 490 535 487 535 484 532 484 529 484 526 487 523 490 523 493 523 496 526 496 529Z" />
+    <path fill="none" d="M536 524C536 527 534 529 531 529 528 529 526 527 526 524 526 521 528 519 531 519 534 519 536 521 536 524Z" />
+  </g>
+</svg>

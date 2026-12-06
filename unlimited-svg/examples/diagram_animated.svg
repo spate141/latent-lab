@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 128 1024 768">
+  <style>.fg-shape{stroke-dasharray:1 1;stroke-dashoffset:1;fill-opacity:0}.fg-text{opacity:0}@keyframes fg-draw{to{stroke-dashoffset:0}}@keyframes fg-fill{to{fill-opacity:1}}@keyframes fg-fill-ghost{to{fill-opacity:1;stroke-opacity:0}}@keyframes fg-fade{to{opacity:1}}</style><defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#374151" font-size="97.65625%" />
+    </marker>
+    <marker id="return-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#ff0000" font-size="97.65625%" />
+    </marker>
+  </defs>
+
+  <g id="background">
+    <path d="M0 128H1024V896H0Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.000s forwards,fg-fill-ghost 0.6s ease 1.020s forwards" />
+  </g>
+
+  <g id="pipeline-connectors" fill="none" stroke="#374151" marker-end="url(#arrowhead)" stroke-width="1">
+    <path d="M373 330H404" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.080s forwards,fg-fill 0.6s ease 1.100s forwards" />
+    <path d="M595 330H627" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.160s forwards,fg-fill 0.6s ease 1.180s forwards" />
+    <path d="M723 385V471" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.240s forwards,fg-fill 0.6s ease 1.260s forwards" />
+    <path d="M629 528H597" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.320s forwards,fg-fill 0.6s ease 1.340s forwards" />
+    <path d="M407 528H375" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.400s forwards,fg-fill 0.6s ease 1.420s forwards" />
+    <path d="M501 583V660" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.480s forwards,fg-fill 0.6s ease 1.500s forwards" />
+  </g>
+
+  <g id="temporary-vote-connector">
+    <path d="M595 528C604 461 645 415 720 384" fill="none" stroke="#ff0000" stroke-dasharray="4 2" marker-end="url(#return-arrowhead)" stroke-width="1" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.560s forwards,fg-fill 0.6s ease 1.580s forwards" />
+  </g>
+
+  <g id="upload-image" font-size="16">
+    <path d="M203 279H354Q371 279 371 296V366Q371 383 354 383H203Q186 383 186 366V296Q186 279 203 279Z" fill="#dceaff" stroke="#303a46" stroke-width="2" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.640s forwards,fg-fill 0.6s ease 1.660s forwards" />
+    <text x="279" y="326" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1c2530" data-ocr="Upload image" class="fg-text" style="animation:fg-fade 0.6s ease 1.920s forwards">
+      <tspan x="279" y="326">Upload</tspan>
+      <tspan x="279" y="343">image</tspan>
+    </text>
+  </g>
+
+  <g id="input-pad" font-size="16">
+    <path d="M426 279H577Q593 279 593 296V366Q593 383 577 383H426Q409 383 409 366V296Q409 279 426 279Z" fill="#e2e7ff" stroke="#303a46" stroke-width="2" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.800s forwards,fg-fill 0.6s ease 1.820s forwards" />
+    <text x="501" y="326" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1c2530" data-ocr="Pad to 2048 x 2048" class="fg-text" style="animation:fg-fade 0.6s ease 2.080s forwards">
+      <tspan x="501" y="326">Pad to</tspan>
+      <tspan x="501" y="343">2048 x 2048</tspan>
+    </text>
+  </g>
+
+  <g id="unlimited-storage" font-size="16">
+    <path d="M647 279H799Q815 279 815 296V366Q815 383 799 383H647Q631 383 631 366V296Q631 279 647 279Z" fill="#ffe88d" stroke="#303a46" stroke-width="2" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.960s forwards,fg-fill 0.6s ease 1.980s forwards" />
+    <text x="723" y="326" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1c2530" data-ocr="Unlimited-SVG (3B MoE)" class="fg-text" style="animation:fg-fade 0.6s ease 2.240s forwards">
+      <tspan x="723" y="326">Unlimited-SVG</tspan>
+      <tspan x="723" y="343">(3B MoE)</tspan>
+    </text>
+  </g>
+
+  <g id="recolor-layer" font-size="16">
+    <path d="M203 476H354Q371 476 371 493V563Q371 580 354 580H203Q186 580 186 563V493Q186 476 203 476Z" fill="#b3f7ca" stroke="#303a46" stroke-width="2" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.120s forwards,fg-fill 0.6s ease 2.140s forwards" />
+    <text x="279" y="514" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1c2530" data-ocr="Recolor Layers Animate" class="fg-text" style="animation:fg-fade 0.6s ease 2.400s forwards">
+      <tspan x="279" y="514">Recolor</tspan>
+      <tspan x="279" y="531">Layers</tspan>
+      <tspan x="279" y="549">Animate</tspan>
+    </text>
+  </g>
+
+  <g id="revalidation-check" font-size="16">
+    <path d="M426 476H577Q593 476 593 493V563Q593 580 577 580H426Q409 580 409 563V493Q409 476 426 476Z" fill="#ffc9cb" stroke="#303a46" stroke-width="2" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.280s forwards,fg-fill 0.6s ease 2.300s forwards" />
+    <text x="501" y="523" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1c2530" data-ocr="Valid XML?" class="fg-text" style="animation:fg-fade 0.6s ease 2.560s forwards">
+      <tspan x="501" y="523">Valid</tspan>
+      <tspan x="501" y="540">XML?</tspan>
+    </text>
+  </g>
+
+  <g id="block-extraction" font-size="16">
+    <path d="M647 476H799Q815 476 815 493V563Q815 580 799 580H647Q631 580 631 563V493Q631 476 647 476Z" fill="#e2e7ff" stroke="#303a46" stroke-width="2" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.440s forwards,fg-fill 0.6s ease 2.460s forwards" />
+    <text x="723" y="523" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1c2530" data-ocr="Extract &lt;svg&gt; block" class="fg-text" style="animation:fg-fade 0.6s ease 2.720s forwards">
+      <tspan x="723" y="523">Extract</tspan>
+      <tspan x="723" y="540">&lt;svg&gt; block</tspan>
+    </text>
+  </g>
+
+  <g id="exported-image" font-size="16">
+    <path d="M426 665H577Q593 665 593 682V753Q593 770 577 770H426Q409 770 409 753V682Q409 665 426 665Z" fill="#dceaff" stroke="#303a46" stroke-width="2" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.600s forwards,fg-fill 0.6s ease 2.620s forwards" />
+    <text x="501" y="713" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1c2530" data-ocr="Export SVG / PNG" class="fg-text" style="animation:fg-fade 0.6s ease 2.880s forwards">
+      <tspan x="501" y="713">Export</tspan>
+      <tspan x="501" y="730">SVG / PNG</tspan>
+    </text>
+  </g>
+
+  <g id="connector-labels" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+    <text x="604" y="449" fill="#ff0000" data-ocr="no:raise temp" class="fg-text" style="animation:fg-fade 0.6s ease 2.960s forwards">no:raise temp</text>
+    <text x="398" y="519" fill="#7b7b7b" data-ocr="yes" class="fg-text" style="animation:fg-fade 0.6s ease 3.040s forwards">yes</text>
+    <text x="509" y="613" fill="#7b7b7b" data-ocr="edit done" class="fg-text" style="animation:fg-fade 0.6s ease 3.120s forwards">edit done</text>
+  </g>
+
+  <g id="title" font-size="16">
+    <text x="512" y="244" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#1c2530" data-ocr="Vector Forge pipeline" class="fg-text" style="animation:fg-fade 0.6s ease 3.200s forwards">Vector Forge pipeline</text>
+  </g>
+</svg>
