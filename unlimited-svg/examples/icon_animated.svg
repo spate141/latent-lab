@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="683" viewBox="0 170.667 1024 682.667">
+  <style>.fg-shape{stroke-dasharray:1 1;stroke-dashoffset:1;fill-opacity:0}.fg-text{opacity:0}@keyframes fg-draw{to{stroke-dashoffset:0}}@keyframes fg-fill{to{fill-opacity:1}}@keyframes fg-fill-ghost{to{fill-opacity:1;stroke-opacity:0}}@keyframes fg-fade{to{opacity:1}}</style><defs>
+    <radialGradient id="paper" cx="48%" cy="46%" r="72%">
+      <stop offset="0" stop-color="#f7efdc" />
+      <stop offset="1" stop-color="#f3ead4" />
+    </radialGradient>
+  </defs>
+  <g id="background">
+    <path fill="#b9b8d2" d="M0 171H1024V853H0Z" stroke="#b9b8d2" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.000s forwards,fg-fill-ghost 0.6s ease 1.020s forwards" />
+  </g>
+  <g id="circular-silhouette">
+    <path fill="url(#paper)" d="M519 295C631 295 723 387 723 509 723 621 631 715 519 715 407 715 297 623 297 509 297 388 397 295 519 295Z" stroke="#333333" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.080s forwards,fg-fill-ghost 0.6s ease 1.100s forwards" />
+  </g>
+  <g id="outer-contour" fill="none" stroke="#252522" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path d="M519 715C631 715 723 621 723 509 723 387 631 295 519 295 397 295 297 388 297 509 297 623 407 715 484 715" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.160s forwards,fg-fill 0.6s ease 1.180s forwards" />
+  </g>
+  <g id="left-spiral" fill="none" stroke="#252522" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path d="M484 715 487 683C397 671 329 595 329 499 329 403 417 321 534 326L531 360" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.240s forwards,fg-fill 0.6s ease 1.260s forwards" />
+    <path d="M329 498 365 499" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.320s forwards,fg-fill 0.6s ease 1.340s forwards" />
+    <path d="M387 639 412 614C381 583 363 541 365 499L367 487" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.400s forwards,fg-fill 0.6s ease 1.420s forwards" />
+    <path d="M428 388C405 403 387 426 376 452L407 465" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.480s forwards,fg-fill 0.6s ease 1.500s forwards" />
+  </g>
+  <g id="upper-right-spiral" fill="none" stroke="#252522" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path d="M567 333C645 355 691 431 691 509 691 529 688 547 682 564" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.560s forwards,fg-fill 0.6s ease 1.580s forwards" />
+    <path d="M645 387 620 408C593 377 559 360 531 360 505 358 480 363 459 372L470 404C427 421 397 467 400 520L433 517" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.640s forwards,fg-fill 0.6s ease 1.660s forwards" />
+  </g>
+  <g id="right-spiral" fill="none" stroke="#252522" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path d="M500 397C555 389 609 425 621 484L589 490" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.720s forwards,fg-fill 0.6s ease 1.740s forwards" />
+    <path d="M639 435C650 457 656 483 656 509 656 535 650 559 639 579L667 595C639 646 583 683 521 684L519 652" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.800s forwards,fg-fill 0.6s ease 1.820s forwards" />
+    <path d="M656 525 623 521C617 573 577 613 523 619L520 587" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.880s forwards,fg-fill 0.6s ease 1.900s forwards" />
+  </g>
+  <g id="lower-spiral" fill="none" stroke="#252522" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path d="M410 553C425 587 455 610 491 617" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.960s forwards,fg-fill 0.6s ease 1.980s forwards" />
+    <path d="M441 633C467 648 499 654 531 652 565 649 595 633 619 606" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.040s forwards,fg-fill 0.6s ease 2.060s forwards" />
+  </g>
+  <g id="central-medallion">
+    <path fill="url(#paper)" stroke="#252522" d="M591 509C591 552 556 587 513 587 469 587 434 552 434 509 434 466 469 431 513 431 556 431 591 466 591 509Z" stroke-width="5" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.120s forwards,fg-fill 0.6s ease 2.140s forwards" />
+  </g>
+  <g id="cheese-wedge" stroke="#252522" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path fill="url(#paper)" d="M466 515 517 461C519 459 521 461 523 462 537 471 547 483 552 497L552 539C552 541 551 541 549 541L469 549C467 549 467 548 467 547Z" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.200s forwards,fg-fill 0.6s ease 2.220s forwards" />
+    <path fill="none" d="M467 516 552 497" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.280s forwards,fg-fill 0.6s ease 2.300s forwards" />
+    <path fill="#f7efdc" d="M520 487C520 490 518 492 515 492 512 492 509 490 509 487 509 484 512 481 515 481 518 481 520 484 520 487Z" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.360s forwards,fg-fill 0.6s ease 2.380s forwards" />
+    <path fill="#f7efdc" d="M497 529C497 532 494 535 491 535 487 535 484 532 484 529 484 525 487 523 491 523 494 523 497 525 497 529Z" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.440s forwards,fg-fill 0.6s ease 2.460s forwards" />
+    <path fill="#f7efdc" d="M537 524C537 527 534 529 531 529 528 529 526 527 526 524 526 521 528 519 531 519 534 519 537 521 537 524Z" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 1.520s forwards,fg-fill 0.6s ease 2.540s forwards" />
+  </g>
+</svg>

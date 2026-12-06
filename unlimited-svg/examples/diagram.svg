@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 128 1024 768">
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#3c4653" font-size="98.6328125%" />
+    </marker>
+    <marker id="time-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#ff3434" font-size="98.6328125%" />
+    </marker>
+  </defs>
+
+  <g id="background">
+    <path d="M0 128H1024V896H0Z" fill="#fff" />
+  </g>
+
+  <g id="title" fill="#171b26" font-family="DejaVu Sans, Arial, sans-serif" font-size="16">
+    <text x="526" y="244" text-anchor="middle" font-size="21" font-weight="700" data-ocr="Vector Forge pipeline">Vector Forge pipeline</text>
+  </g>
+
+  <g id="workflow-connectors" fill="#3c4653">
+    <path d="M373 330H397V326L406 331 397 336V332H373Z" />
+    <path d="M595 330H619V326L628 331 619 336V332H595Z" />
+    <path d="M723 386H724V463H728L723 472 719 463H723Z" />
+    <path d="M629 527H605V523L596 528 605 533V529H629Z" />
+    <path d="M407 527H383V523L374 528 383 533V529H407Z" />
+    <path d="M500 582H502V653H506L501 662 496 653H500Z" />
+  </g>
+
+  <g id="timing-schedule" fill="none" stroke="#ff3434" stroke-width="1">
+    <path d="M595 545C598 472 632 422 719 384" stroke-dasharray="3 2" marker-end="url(#time-arrowhead)" />
+  </g>
+
+  <g id="upload-image" font-size="16">
+    <rect x="187" y="279" width="184" height="104" rx="15" fill="#dceaff" stroke="#303a46" stroke-width="2" />
+    <text x="279" y="325" text-anchor="middle" fill="#171b26" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" data-ocr="Upload image">
+      <tspan x="279" y="325">Upload</tspan>
+      <tspan x="279" y="344">image</tspan>
+    </text>
+  </g>
+
+  <g id="input-pad" font-size="16">
+    <rect x="409" y="279" width="185" height="104" rx="15" fill="#e2e7ff" stroke="#303a46" stroke-width="2" />
+    <text x="501" y="325" text-anchor="middle" fill="#171b26" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" data-ocr="Pad to 2048 x 2048">
+      <tspan x="501" y="325">Pad to</tspan>
+      <tspan x="501" y="344">2048 x 2048</tspan>
+    </text>
+  </g>
+
+  <g id="coefficient-ultimatization" font-size="16">
+    <rect x="631" y="279" width="184" height="104" rx="15" fill="#ffe88d" stroke="#303a46" stroke-width="2" />
+    <text x="723" y="325" text-anchor="middle" fill="#171b26" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" data-ocr="Unlimited-SVG (3B MoE)">
+      <tspan x="723" y="325">Unlimited-SVG</tspan>
+      <tspan x="723" y="344">(3B MoE)</tspan>
+    </text>
+  </g>
+
+  <g id="recolor-layer" font-size="16">
+    <rect x="187" y="476" width="184" height="104" rx="15" fill="#b6f8d4" stroke="#303a46" stroke-width="2" />
+    <text x="279" y="514" text-anchor="middle" fill="#171b26" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" data-ocr="Recolor Layers Animate">
+      <tspan x="279" y="514">Recolor</tspan>
+      <tspan x="279" y="532">Layers</tspan>
+      <tspan x="279" y="549">Animate</tspan>
+    </text>
+  </g>
+
+  <g id="validation" font-size="16">
+    <rect x="409" y="476" width="185" height="104" rx="15" fill="#ffc9c9" stroke="#303a46" stroke-width="2" />
+    <text x="501" y="523" text-anchor="middle" fill="#171b26" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" data-ocr="Valid XML?">
+      <tspan x="501" y="523">Valid</tspan>
+      <tspan x="501" y="540">XML?</tspan>
+    </text>
+  </g>
+
+  <g id="block-extraction" font-size="16">
+    <rect x="631" y="476" width="184" height="104" rx="15" fill="#e2e7ff" stroke="#303a46" stroke-width="2" />
+    <text x="723" y="523" text-anchor="middle" fill="#171b26" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" data-ocr="Extract &lt;svg&gt; block">
+      <tspan x="723" y="523">Extract</tspan>
+      <tspan x="723" y="540">&lt;svg&gt; block</tspan>
+    </text>
+  </g>
+
+  <g id="exported-multimodal-genome" font-size="16">
+    <rect x="409" y="665" width="185" height="104" rx="15" fill="#dceaff" stroke="#303a46" stroke-width="2" />
+    <text x="501" y="713" text-anchor="middle" fill="#171b26" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" data-ocr="Export SVG / PNG">
+      <tspan x="501" y="713">Export</tspan>
+      <tspan x="501" y="730">SVG / PNG</tspan>
+    </text>
+  </g>
+
+  <g id="connector-labels" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+    <text x="604" y="449" fill="#ff3434" data-ocr="no; raise temp">no; raise temp</text>
+    <text x="398" y="518" fill="#777e89" data-ocr="yes">yes</text>
+    <text x="509" y="613" fill="#777e89" data-ocr="edit done">edit done</text>
+  </g>
+</svg>

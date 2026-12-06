@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <style>.fg-shape{stroke-dasharray:1 1;stroke-dashoffset:1;fill-opacity:0}.fg-text{opacity:0}@keyframes fg-draw{to{stroke-dashoffset:0}}@keyframes fg-fill{to{fill-opacity:1}}@keyframes fg-fill-ghost{to{fill-opacity:1;stroke-opacity:0}}@keyframes fg-fade{to{opacity:1}}</style><g id="background">
+    <path fill="#fff" d="M0 0H1024V1024H0Z" stroke="#ffffff" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.000s forwards,fg-fill-ghost 0.6s ease 1.020s forwards" />
+  </g>
+  <g id="wolf-silhouette">
+    <path fill="#343433" d="M248 14C245 49 289 84 321 125 348 157 371 190 395 222L396 166 439 209C486 195 536 195 584 209L628 166 629 222C655 185 684 145 716 109 750 71 773 45 774 14 853 97 899 226 860 346 852 371 841 395 827 416 861 436 895 461 914 488 931 513 936 561 936 605 916 576 886 550 849 534 879 598 902 681 894 761 875 712 838 666 799 631 778 639 760 650 745 663 776 687 801 720 819 757 805 825 776 881 732 920 728 875 714 838 690 807 665 885 615 961 546 1010 552 984 548 953 538 930 520 934 503 934 486 930 476 953 472 984 478 1010 409 961 359 885 333 807 309 838 295 875 291 920 247 881 218 825 205 757 222 720 248 687 279 663 263 649 244 638 225 631 186 666 149 712 130 761 121 681 144 598 175 534 138 550 108 576 88 605 88 561 93 513 109 488 128 461 163 436 197 416 183 395 172 371 164 346 125 226 171 97 248 14Z" stroke="#343433" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.080s forwards,fg-fill-ghost 0.6s ease 1.100s forwards" />
+  </g>
+  <g id="inner-ears">
+    <path fill="#fff" d="M219 161C193 231 195 324 235 378L259 346C218 301 203 229 219 161ZM805 161C831 231 828 324 788 378L765 346C805 301 821 229 805 161Z" stroke="#ffffff" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.160s forwards,fg-fill-ghost 0.6s ease 1.180s forwards" />
+    <path fill="#fff" d="M254 128C282 176 316 217 350 252L306 303 290 283 316 244C290 207 269 168 254 128ZM769 128C741 176 707 217 674 252L718 303 734 283 708 244C734 207 755 168 769 128Z" stroke="#ffffff" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.240s forwards,fg-fill-ghost 0.6s ease 1.260s forwards" />
+  </g>
+  <g id="face-and-cheeks">
+    <path fill="#fff" d="M323 424 424 517V410L449 469V734L512 660 575 734V466L600 410V518L699 425 801 492 696 462 599 552 678 529 714 504H787C725 539 682 587 657 651L660 570 620 612C608 672 620 700 633 740 650 794 645 838 607 872 598 880 588 882 574 882H450C436 882 426 880 417 872 379 838 374 794 392 740 404 700 416 672 404 612L364 570 367 651C342 587 299 539 237 504H310L346 529 424 552 328 462 221 492Z" stroke="#ffffff" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.320s forwards,fg-fill-ghost 0.6s ease 1.340s forwards" />
+  </g>
+  <g id="nose">
+    <path fill="#343433" d="M479 768H545C565 768 576 774 581 786 585 797 580 806 571 815L525 857C517 864 507 865 498 858L452 815C443 806 439 797 443 786 448 774 459 768 479 768Z" stroke="#343433" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.400s forwards,fg-fill-ghost 0.6s ease 1.420s forwards" />
+  </g>
+  <g id="chin-highlight">
+    <path fill="#fff" d="M458 896H565C534 919 490 919 458 896Z" stroke="#ffffff" stroke-width="3.93846" pathLength="1" class="fg-shape" style="animation:fg-draw 1.2s ease-in-out 0.480s forwards,fg-fill-ghost 0.6s ease 1.500s forwards" />
+  </g>
+</svg>

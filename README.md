@@ -10,6 +10,7 @@ Hands-on Jupyter notebooks for running open-weight models locally. One model, on
 - [kokoro](kokoro/generate_audio.ipynb): text-to-speech with Kokoro-82M
 - [marigold-v2](marigold-v2/README.md): geometry-aware single-image relighting with Marigold V2
 - [shieldstral](shieldstral/shieldstral_policy_lab.ipynb): policy-adaptive text and image moderation with Shieldstral 1.0 3B
+- [unlimited-svg](unlimited-svg/README.md): image-to-editable-SVG vectorization, recoloring, and draw-on animation with Unlimited-SVG
 
 # Model license note
 > The notebook code in this repo is released under the MIT License.
