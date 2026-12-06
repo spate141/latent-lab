@@ -220,3 +220,6 @@ marigold-v2/_upstream/
 marigold-v2/outputs/
 unlimited-svg/outputs/
 unlimited-svg/.venv-vllm/
+
+# JetBrains IDE settings
+.idea/
